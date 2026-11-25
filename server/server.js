@@ -141,9 +141,10 @@ const server = http.createServer((request, response) => {
         return;
     }
     const staticFiles = {
-        "css/style.css": { file: "style.css", contentType: "text/css; charset=utf-8" },
+        "/style.css": { file: "../assets/css/style.css", contentType: "text/css; charset=utf-8" },
         "/app.js": { file: "../assets/javascript/app.js", contentType: "text/javascript; charset=utf-8" },
         "/navbar.html": { file: "../assets/fetch/navbar.html", contentType: "text/plain; charset=utf-8" },
+        "/footer.html": { file: "../assets/fetch/footer.html", contentType: "text/plain; charset=utf-8" },
         "products/products.json": { file: "products.json", contentType: "application/json; charset=utf-8" },
         "/logo.png": { file: "../assets/logo/logo.png", contentType: "image/png; charset=utf-8" },
 
