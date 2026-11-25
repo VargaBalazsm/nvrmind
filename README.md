@@ -71,11 +71,7 @@ NVRMIND/
 │   ├── hoodies/
 │   ├── caps/
 │   └── accessories/
-│
-└── mockups/
-    ├── front/
-    ├── back/
-    └── lifestyle/
+
 ```
 
 ## Brand Vision
