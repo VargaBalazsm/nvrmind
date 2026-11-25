@@ -35,7 +35,7 @@ const server = http.createServer((request, response) => {
     });
     return;
   }
-});
+
 
 const url = new URL(request.url, "http://localhost:3000");
 
@@ -55,3 +55,12 @@ if (request.method === "GET" && url.pathname === "/") {
     }
     return;
   }
+
+  // Products get point
+  if (request.method === "GET" && request.url == "/api/products") {
+    response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    response.end(JSON.stringify(products));
+    return;
+  }
+
+});
