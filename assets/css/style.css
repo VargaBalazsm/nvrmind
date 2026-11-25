@@ -1,4 +1,57 @@
-/* NVRMIND FOOTER */
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* HOME PAGE STYLE */
+
+.container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.intro {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.intro img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* FOOTER STYLE */
+
 .nvr-footer {
     --nvr-white: #f5f5f5;
     --nvr-muted: #999;
@@ -185,48 +238,3 @@
     border: 0;
 }
 
-@media (max-width: 900px) {
-    .nvr-footer__top {
-        grid-template-columns: 1fr 1fr;
-        row-gap: 38px;
-    }
-}
-
-@media (max-width: 540px) {
-    .nvr-footer {
-        padding: 40px 22px 20px;
-    }
-
-    .nvr-footer__top {
-        grid-template-columns: 1fr 1fr;
-        gap: 32px 20px;
-    }
-
-    .nvr-footer__brand,
-    .nvr-footer__newsletter {
-        grid-column: 1 / -1;
-    }
-
-    .nvr-footer__links h2,
-    .nvr-footer__newsletter h2 {
-        margin-bottom: 15px;
-    }
-
-    .nvr-footer__bottom {
-        flex-direction: column;
-        margin-top: 30px;
-    }
-
-    .nvr-footer__bottom div {
-        gap: 17px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .nvr-footer *,
-    .nvr-footer *::before,
-    .nvr-footer *::after {
-        transition: none !important;
-    }
-}
