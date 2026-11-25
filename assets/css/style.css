@@ -5,7 +5,12 @@ body {
   width: 100%;
   overflow-x: hidden;
 }
-
+.topbar {
+  background: #f2f2f2;
+  text-align: center;
+  font-size: 12px;
+  padding: 8px;
+}
 /* HOME PAGE STYLE */
 
 .container {

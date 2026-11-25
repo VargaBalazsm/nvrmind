@@ -11,10 +11,17 @@ fetch("footer.html")
 
 
 
+const body = document.body;
+
+document.getElementById('openBtn').onclick = () => body.classList.add('menu-open');
+document.getElementById('closeBtn').onclick = () => body.classList.remove('menu-open');
+document.getElementById('overlay').onclick = () => body.classList.remove('menu-open');
+
+document.querySelectorAll('.arrow').forEach(arrow => {
+  arrow.onclick = () => arrow.closest('.dropdown').classList.toggle('open');
+});
 
 
-
-  //FOOTER
 const nvrYear = document.getElementById("nvrYear");
 if (nvrYear) nvrYear.textContent = new Date().getFullYear();
 
