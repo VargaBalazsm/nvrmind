@@ -63,8 +63,8 @@ NVRMIND/
 ├── assets/
 │   ├── logo/
 │   ├── banners/
-│   ├── graphics/
-│   └── brand/
+│   ├── html
+│   └── css
 │
 ├── products/
 │   ├── tshirts/
