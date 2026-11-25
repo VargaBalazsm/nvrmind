@@ -8,8 +8,7 @@ let products = [
         "id": 1,
         "name": "NVRMIND Oversized Hoodie",
         "price": "12990",
-        "product-image": "",
-        "product-site": "",
+        "image": "oversized_hoodie.png",
         "color": "Black",
         "size": "L",
         "product-type": "Hoodie",
@@ -20,8 +19,7 @@ let products = [
         "id": 2,
         "name": "NVRMIND Essential T-Shirt",
         "price": "6990",
-        "product-image": "",
-        "product-site": "",
+        "image": "essentials_tshirt.png",
         "color": "White",
         "size": "M",
         "product-type": "T-Shirt",
@@ -32,8 +30,7 @@ let products = [
         "id": 3,
         "name": "NVRMIND Black Sweater",
         "price": "4690",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "Black",
         "size": "S",
         "product-type": "Sweater",
@@ -44,8 +41,7 @@ let products = [
         "id": 4,
         "name": "NVRMIND Graphic Tee",
         "price": "7990",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "Black",
         "size": "XL",
         "product-type": "T-Shirt",
@@ -56,8 +52,7 @@ let products = [
         "id": 5,
         "name": "NVRMIND Zip Hoodie",
         "price": "14990",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "Grey",
         "size": "L",
         "product-type": "Zip Hoodie",
@@ -68,8 +63,7 @@ let products = [
         "id": 6,
         "name": "NVRMIND Streetwear Cap",
         "price": "5990",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "Black",
         "size": "One Size",
         "product-type": "Cap",
@@ -80,8 +74,7 @@ let products = [
         "id": 7,
         "name": "NVRMIND Essential Hoodie",
         "price": "11990",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "White",
         "size": "M",
         "product-type": "Hoodie",
@@ -92,8 +85,7 @@ let products = [
         "id": 8,
         "name": "NVRMIND Baggy Sweatpants",
         "price": "9990",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "Black",
         "size": "L",
         "product-type": "Pants",
@@ -104,8 +96,7 @@ let products = [
         "id": 9,
         "name": "NVRMIND Logo Beanie",
         "price": "4990",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "Black",
         "size": "One Size",
         "product-type": "Beanie",
@@ -116,8 +107,7 @@ let products = [
         "id": 10,
         "name": "NVRMIND Long Sleeve",
         "price": "8490",
-        "product-image": "",
-        "product-site": "",
+        "image": "",
         "color": "White",
         "size": "XL",
         "product-type": "Long Sleeve",
@@ -149,6 +139,8 @@ const server = http.createServer((request, response) => {
         "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
         "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
 
+        "/essentials_tshirt.png": { file: "../assets/images/products/essentials_tshirt.png", contentType: "image/png; charset=utf-8" },
+        "/oversized_hoodie.png": { file: "../assets/images/products/oversized_hoodie.png", contentType: "image/png; charset=utf-8" },
 
     };
     const staticFile = staticFiles[request.url];
@@ -195,7 +187,6 @@ const server = http.createServer((request, response) => {
 
 
     // Products GET method
-    console.log(products)
     if (request.method === "GET" && request.url == "/products.json") {
     response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     response.end(JSON.stringify(products));
