@@ -143,9 +143,11 @@ const server = http.createServer((request, response) => {
         "/footer.html": { file: "../assets/fetch/footer.html", contentType: "text/plain; charset=utf-8" },
         "/logo.png": { file: "../assets/logo/logo.png", contentType: "image/png; charset=utf-8" },
         "/logowhite.png": { file: "../assets/logo/logowhite.png", contentType: "image/png; charset=utf-8" },
+        "/banner.png": { file: "../assets/banner/banner.png", contentType: "image/png; charset=utf-8" },
         "/models_1.png": { file: "../assets/images/models/models_1.png", contentType: "image/png; charset=utf-8" },
         "/models_2.png": { file: "../assets/images/models/models_2.png", contentType: "image/png; charset=utf-8" },
         "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
+        "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
 
 
     };
@@ -188,26 +190,20 @@ const server = http.createServer((request, response) => {
             response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
             response.end(content);
         });
-        return;
+        return; 
     }
 
-    // Products get point
-    if (request.method === "GET" && request.url == "/") {
-        fs.readFile(path.join(__dirname, "../assets/products/products.json"), (error, content) => {
-        if (error) {
-                response.writeHead(500, { "Content-Type": "text/html; charset=utf-8" });
-                response.end("A felület fájljai most nem elérhetők.");
-                return;
-        }
-        response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-        response.end(JSON.stringify(products));
-    });
-    return;
 
-    response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    response.end("Page Not Found");
+    // Products GET method
+    console.log(products)
+    if (request.method === "GET" && request.url == "/products.json") {
+    response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    response.end(JSON.stringify(products));
     return;
-    }
+  } 
+  response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+  response.end("Error 404 Page not found.");
+  // TODO: minden más útvonalra küldj 404-et és hibaüzenetet folyamatban
 });
 server.listen(3000, "127.0.0.1", () => {
     console.log("A szerver fut: http://127.0.0.1:3000");

@@ -55,7 +55,21 @@ button { background: none; border: none; cursor: pointer; font-size: 18px; color
     position: relative;
     z-index: 1;
 }
-
+.hoodies {
+    min-height: 85vh;
+    width: 100%;
+    background-image: linear-gradient(rgba(5, 5, 5, 0.4), rgba(15, 1, 1, 0.192)), url("/models_3.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
 .intro h1 {
     font-family: 'Anton', sans-serif;
     font-size: clamp(48px, 12vw, 110px);
@@ -63,7 +77,13 @@ button { background: none; border: none; cursor: pointer; font-size: 18px; color
     transform: skewX(-10deg);
     text-shadow: 3px 3px 0 #000;
 }
-
+.hoodies h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(48px, 12vw, 110px);
+    text-transform: uppercase;
+    transform: skewX(-10deg);
+    text-shadow: 3px 3px 0 #000;
+}
 .tag {
     display: inline-block;
     background: #ffd400;
