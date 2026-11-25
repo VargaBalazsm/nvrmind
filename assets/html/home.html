@@ -4,33 +4,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
     <title>NVRMIND - Home</title>
 </head>
 
 <body>
-  <div class="topbar">Free shipping over $150</div>
+    <div class="topbar">Free shipping over $150</div>
 
-  <header class="navbar">
-    <div class="nav-left">
-      <button id="openBtn"><i class="fa-solid fa-bars"></i></button>
-      <button><i class="fa-solid fa-magnifying-glass"></i></button>
-    </div>
+    <header class="navbar">
+        <div class="nav-left">
+            <button id="openBtn"><i class="fa-solid fa-bars"></i></button>
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
 
-    <a href="#" class="logo"><a>
+        <a href="/" class="logo">
+            <img src="/logowhite.png" alt="NVRMIND Logo">
+        </a>
 
-    <div class="nav-right">
-      <button><i class="fa-regular fa-user"></i></button>
-      <button><i class="fa-solid fa-bag-shopping"></i></button>
-    </div>
-  </header>
-    <section class="hero">
-        <div class="hero-content">
+        <div class="nav-right">
+            <button><i class="fa-regular fa-user"></i></button>
+            <button><i class="fa-solid fa-bag-shopping"></i></button>
+        </div>
+    </header>
+    <section class="intro">
+        <div class="intro-content">
             <h1>New drops<br>every week</h1>
-            <span class="tag">Black Friday</span>
+            <span class="tag">WINTER SALE</span>
         </div>
     </section>
     <div class="overlay" id="overlay"></div>
@@ -39,16 +41,13 @@
         <button class="close" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
 
         <ul>
-            <li><a href="#">About</a></li>
+            <li><a href="/about.html">About</a></li>
 
             <li class="dropdown">
                 <div><a href="#">Sneakers</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <ul class="submenu">
                     <li><a href="#">Nike</a></li>
-                    <li><a href="#">Jordan</a></li>
-                    <li><a href="#">Adidas</a></li>
-                    <li><a href="#">New Balance</a></li>
                 </ul>
             </li>
 
@@ -56,46 +55,15 @@
                 <div><a href="#">Streetwear</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
                 <ul class="submenu">
-                    <li><a href="#">Hoodies</a></li>
-                    <li><a href="#">T-shirts</a></li>
-                    <li><a href="#">Jackets</a></li>
-                    <li><a href="#">Pants</a></li>
+                    <li><a href="/hoodies.html">Hoodies</a></li>
+                    <li><a href="/tshirts.html">T-shirts</a></li>
+                    <li><a href="/jackets.html">Jackets</a></li>
+                    <li><a href="/pants.html">Pants</a></li>
                 </ul>
             </li>
 
-            <li class="dropdown">
-                <div><a href="#">Designer</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-                <ul class="submenu">
-                    <li><a href="#">Off-White</a></li>
-                    <li><a href="#">Stussy</a></li>
-                    <li><a href="#">Fear of God</a></li>
-                </ul>
-            </li>
-
-            <li><a href="#">Hats</a></li>
-
-            <li class="dropdown">
-                <div><a href="#">Bags</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button></div>
-                <ul class="submenu">
-                    <li><a href="#">Backpacks</a></li>
-                    <li><a href="#">Crossbody</a></li>
-                </ul>
-            </li>
-
-            <li class="dropdown">
-                <div><a href="#">Accessories</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-                <ul class="submenu">
-                    <li><a href="#">Socks</a></li>
-                    <li><a href="#">Wallets</a></li>
-                    <li><a href="#">Laces</a></li>
-                </ul>
-            </li>
-
-            <li><a href="#">Sneaker cleaning</a></li>
             <li><a href="#">Blog</a></li>
-            <li><a href="#" class="sale">On sale</a></li>
+            <li><a href="#" class="sale">WINTER SALE</a></li>
         </ul>
 
         <div class="socials">
@@ -109,9 +77,6 @@
 
     <div id="footer"></div>
 </body>
-<script src="/app.js" defer></script>
-
-<script type="module"
-    src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </html>
+
