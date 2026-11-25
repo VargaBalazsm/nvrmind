@@ -2,13 +2,13 @@
 
 > No limits. No rules. Never mind.
 
-## 🖤 About the Brand
+## About the Brand
 
 **NVRMIND** is an underground-inspired streetwear brand focused on bold graphics, oversized silhouettes and distinctive urban identity.
 
 Our goal is to create clothing that stands out through unique typography, raw graffiti aesthetics and minimalist black-and-white design.
 
-## 🎨 Brand Identity
+## Brand Identity
 
 - **Brand:** NVRMIND
 - **Category:** Streetwear / Urban Fashion
@@ -17,7 +17,7 @@ Our goal is to create clothing that stands out through unique typography, raw gr
 - **Visual identity:** Bold lettering, sharp edges, handwritten graffiti
 - **Tagline:** STREETWEAR SHOP
 
-## 🧥 Products
+## Products
 
 Planned clothing and accessories:
 
@@ -30,7 +30,7 @@ Planned clothing and accessories:
 - Beanies
 - Limited edition collections
 
-## 🖌️ Logo & Design
+## Logo & Design
 
 The NVRMIND logo is based on custom graffiti-inspired typography.
 
@@ -42,7 +42,7 @@ The NVRMIND logo is based on custom graffiti-inspired typography.
 - Avoid unnecessary effects and distortions.
 - Maintain sufficient spacing around the logo.
 
-## 🏴 Brand Aesthetic
+## Brand Aesthetic
 
 Our visual direction combines:
 
@@ -53,7 +53,7 @@ Our visual direction combines:
 - Bold front and back prints
 - Limited streetwear drops
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 NVRMIND/
@@ -78,7 +78,7 @@ NVRMIND/
     └── lifestyle/
 ```
 
-## 🚀 Brand Vision
+## Brand Vision
 
 NVRMIND represents individuality, confidence and freedom of expression.
 
