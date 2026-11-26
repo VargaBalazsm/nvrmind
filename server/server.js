@@ -116,6 +116,19 @@ let products = [
     }
 ]
 
+function sendNotFound(response) {
+    fs.readFile(path.join(__dirname, "../assets/html/404.html"), (error, content) => {
+        if (error) {
+            console.error("Could not load the 404 page:", error);
+            response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+            response.end("Could not load the error page.");
+            return;
+        }
+        response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+        response.end(content);
+    });
+}
+
 const server = http.createServer((request, response) => {
     response.setHeader("Access-Control-Allow-Origin", "*");
     response.setHeader("Access-Control-Allow-Headers", "Content-Type");
@@ -138,6 +151,7 @@ const server = http.createServer((request, response) => {
         "/models_2.png": { file: "../assets/images/models/models_2.png", contentType: "image/png; charset=utf-8" },
         "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
         "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
+        "/products.html": { file: "../assets/html/products.html", contentType: "text/html; charset=utf-8" },
 
 
 
@@ -159,6 +173,11 @@ const server = http.createServer((request, response) => {
     if (request.method === "GET" && staticFile) {
         fs.readFile(path.join(__dirname, staticFile.file), (error, content) => {
             if (error) {
+                if (error.code === "ENOENT") {
+                    sendNotFound(response);
+                    return;
+                }
+                console.error("Could not load static file:", error);
                 response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
                 response.end("A felület fájljai most nem elérhetők.");
                 return;
@@ -197,16 +216,12 @@ const server = http.createServer((request, response) => {
         return; 
     }
 
-
-    // Products GET method
     if (request.method === "GET" && request.url == "/products.json") {
     response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     response.end(JSON.stringify(products));
     return;
-  } 
-  response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-  response.end("Error 404 Page not found.");
-  // TODO: minden más útvonalra küldj 404-et és hibaüzenetet folyamatban
+    } 
+    sendNotFound(response);
 });
 server.listen(3000, "127.0.0.1", () => {
     console.log("A szerver fut: http://127.0.0.1:3000");

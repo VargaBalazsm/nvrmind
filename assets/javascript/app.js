@@ -1,15 +1,38 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const body = document.body;
+let products = [];
+let cart = [];
 
-  document.getElementById('openBtn')?.addEventListener('click', () => body.classList.add('menu-open'));
-  document.getElementById('closeBtn')?.addEventListener('click', () => body.classList.remove('menu-open'));
-  document.getElementById('overlay')?.addEventListener('click', () => body.classList.remove('menu-open'));
 
-  document.querySelectorAll('.arrow').forEach(arrow => {
-    arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
-  });
 
-  fetch('footer.html')
+let huftousd = 0.0027; // 1 HUF = 0.0027 USD
+async function fetchExchangeRate() {
+  try {
+    const response = await fetch('https://api.exchangerate-api.com/v4/latest/HUF');
+    const data = await response.json();
+    huftousd = data.rates.USD;
+  } catch (error) {
+    console.error('Error fetching exchange rate:', error);
+  }
+};
+fetchExchangeRate();
+
+
+
+const body = document.body;
+const statusElement = document.querySelector("#status-message");
+const productListElement = document.querySelector("#product-list");
+const cartElement = document.querySelector(".cart");
+const cartCountElement = document.querySelector(".cart-count");
+
+
+document.getElementById('openBtn')?.addEventListener('click', () => body.classList.add('menu-open'));
+document.getElementById('closeBtn')?.addEventListener('click', () => body.classList.remove('menu-open'));
+document.getElementById('overlay')?.addEventListener('click', () => body.classList.remove('menu-open'));
+
+document.querySelectorAll('.arrow').forEach(arrow => {
+arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
+});
+
+fetch('footer.html')
     .then(res => {
       if (!res.ok) throw new Error('footer.html nem található');
       return res.text();
@@ -20,29 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     .catch(err => console.warn(err));
 
-  function initFooter() {
-    const year = document.getElementById('nvrYear');
-    if (year) year.textContent = new Date().getFullYear();
-
-    const form = document.getElementById('nvrNewsletter');
-    if (!form) return;
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const email = document.getElementById('nvrEmail');
-      const message = document.getElementById('nvrMessage');
-      if (email.checkValidity()) {
-        message.textContent = 'Köszönjük! A feliratkozás funkciót még össze kell kötni.';
-        email.value = '';
-      }
-    });
-  }
-});
-
-let products = [];
-
-const statusElement = document.querySelector("#status-message");
-const productListElement = document.querySelector("#product-list");
-
 
 
 
@@ -52,10 +52,10 @@ async function loadProducts() {
     products = await response.json();
 
     if (products.length == 0) {
-      statusElement.innerHTML = ("✖ Nincs megjeleníthető adat! ✖");
+      statusElement.innerHTML = ("No products available.");
     }
     else {
-      statusElement.innerHTML = ("✔ Adatok betöltése sikeres! ✔");
+      statusElement.innerHTML = ("All products are loaded in");
     }
     renderCards();
     // getSelectedCategory();
@@ -87,54 +87,50 @@ function renderCards(categorie = 'all', searchFilter = "none") {
 
 
   filteredList.forEach(i => {
-    const div = document.createElement("div");
+  const div = document.createElement("div");
+  div.className = "product-card";
 
-    div.innerHTML = `
-        <div class="card card-section">
-            <div class="card-body">
-                <h5 class="card-title">${i.name}</h5>
-
-                <img 
-                    src="${i.image}" 
-                    alt="${i.name}" 
-                    class="img-fluid"
-                >
-
-                <p class="card-text">
-                    Kategória: ${i["product-type"]}
-                </p>
-
-                <p class="card-text">
-                    Szín: ${i.color}
-                </p>
-
-                <p class="card-text">
-                    Méret: ${i.size}
-                </p>
-
-                <p class="card-text">
-                    Mennyiség: ${i.quantity} db
-                </p>
-
-                <p class="card-text">
-                    ${i.description}
-                </p>
-
-                <button class="btn btn-primary">
-                    ${i.price} Ft
-                </button>
-
-                <button 
-                    class="btn btn-primary"
-                    onclick="AddToCart(${i.id})"
-                >
-                    <i class="bi bi-bag-plus"></i> Kosár
-                </button>
-            </div>
-        </div>
-    `;
-    productListElement.append(div);
-  })
+  div.innerHTML = `
+    <div class="product-img">
+      ${i.oldPrice ? '<span class="badge-sale">SALE</span>' : ''}
+      <img src="${i.image}" alt="${i.name}" loading="lazy">
+      <button class="add-btn" onclick="AddToCart(${i.id})" aria-label="Add to cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </button>
+    </div>
+    <h3 class="product-name">${i.name}</h3>
+    <div class="product-price">
+      </span><span class="price-usd">${(i.price * huftousd).toFixed(2)} $</span> <span class="price-now">${i.price} Ft
+      ${i.oldPrice ? `<span class="price-old">${i.oldPrice} Ft</span>` : ''}
+    </div>
+  `;
+  productListElement.append(div);
+});
 
 }
+
+
+function updateCartCount() {
+  cartCountElement.textContent = cart.length;
+  if (cart.length > 0) {
+    cartElement.classList.add("has-items");
+  } else {
+    cartElement.classList.remove("has-items");
+  }
+};
+async function AddToCart(productId) {
+  const product = products.find(p => p.id === productId);
+  const isAvailable = await checkQuantity(productId);
+  if (isAvailable) {
+    cart.push(product);
+    updateCartCount();
+  }
+};
+
+async function checkQuantity(productId) {
+  const product = products.find(p => p.id === productId);
+  const quantityInCart = cart.filter(p => p.id === productId).length;
+  return quantityInCart < product.quantity;
+}
+
 loadProducts();

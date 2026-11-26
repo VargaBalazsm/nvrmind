@@ -25,12 +25,15 @@
 
         <div class="nav-right">
             <button><i class="fa-regular fa-user"></i></button>
+            <div class="cart">
             <button><i class="fa-solid fa-bag-shopping"></i></button>
+                <span class="cart-count">0</span>
+            </div>
         </div>
     </header>
     <section class="hoodies">
         <div class="hoodies-content">
-            <h1>HOODIES</h1>
+            <h1>PRODUCTS</h1>
         </div>
     </section>
     <h1 id="status-message" style="text-align: center;">Loading products...</h1>
@@ -54,20 +57,13 @@
 
 
 
-
     <nav class="menu" id="menu">
         <button class="close" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
 
         <ul>
+            <li><a href="/products.html">Products</a></li>
             <li><a href="/about.html">About</a></li>
 
-            <li class="dropdown">
-                <div><a href="#">Sneakers</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-                <ul class="submenu">
-                    <li><a href="#">Nike</a></li>
-                </ul>
-            </li>
 
             <li class="dropdown">
                 <div><a href="#">Streetwear</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
@@ -80,7 +76,6 @@
                 </ul>
             </li>
 
-            <li><a href="#">Blog</a></li>
             <li><a href="#" class="sale">WINTER SALE</a></li>
         </ul>
 
