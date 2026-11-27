@@ -218,7 +218,7 @@ const server = http.createServer((request, response) => {
             response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
             response.end(content);
         });
-        return; 
+        return;
     }
     if (request.method === "GET" && request.url === "/orderbyAscending") {
         const orderbyAscending = products.sort((a, b) => a.price - b.price);
@@ -226,7 +226,7 @@ const server = http.createServer((request, response) => {
             "Content-Type": "application/json; charset=utf-8",
         });
         console.log(request.url)
-        
+
         response.end(JSON.stringify(orderbyAscending))
         return;
     }
@@ -240,7 +240,7 @@ const server = http.createServer((request, response) => {
         return;
     }
     if (request.method === "GET" && request.url === "/nameasc") {
-    const orderByName = products.sort((a, b) => {
+        const orderByName = products.sort((a, b) => {
             if (a.name < b.name) {
                 return -1;
             }
@@ -259,10 +259,11 @@ const server = http.createServer((request, response) => {
         return;
     }
     if (request.method === "GET" && request.url == "/products.json") {
-    response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
-    response.end(JSON.stringify(products));
-    return;
-    } 
+        response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+        response.end(JSON.stringify(products));
+        console.log(products);
+        return;
+    }
     sendNotFound(response);
 });
 server.listen(3000, "127.0.0.1", () => {

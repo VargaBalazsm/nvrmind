@@ -16,6 +16,18 @@ async function fetchExchangeRate() {
 fetchExchangeRate();
 
 
+fetch('footer.html')
+  .then(res => {
+    if (!res.ok) throw new Error('footer.html nem található');
+    return res.text();
+  })
+  .then(html => {
+    document.getElementById('footer').innerHTML = html;
+    initFooter();
+  })
+  .catch(err => console.warn(err));
+
+
 const body = document.body;
 const statusElement = document.querySelector("#status-message");
 const productListElement = document.querySelector("#product-list");
@@ -170,18 +182,6 @@ function getCategories() {
 
 
 
-
-
-fetch('footer.html')
-  .then(res => {
-    if (!res.ok) throw new Error('footer.html nem található');
-    return res.text();
-  })
-  .then(html => {
-    document.getElementById('footer').innerHTML = html;
-    initFooter();
-  })
-  .catch(err => console.warn(err));
 
 
 
