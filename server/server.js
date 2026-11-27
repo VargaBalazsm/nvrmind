@@ -162,8 +162,15 @@ const server = http.createServer((request, response) => {
         "/zip_hoodie.png": { file: "../assets/images/products/zip_hoodie.png", contentType: "image/png; charset=utf-8" },
         "/beanie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
         "/essential_hoodie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
-        "/about_us_pics.png": { file: "../assets/images/about_us_pics.png", contentType: "image/png; charset=utf-8" }
+        "/about_us_pics.png": { file: "../assets/images/about_us_pics.png", contentType: "image/png; charset=utf-8" },
 
+
+        "/logo.png": { file: "../assets/logo/logo.png", contentType: "image/png; charset=utf-8" },
+        "/logowhite.png": { file: "../assets/logo/logowhite.png", contentType: "image/png; charset=utf-8" },
+        "/banner.png": { file: "../assets/banner/banner.png", contentType: "image/png; charset=utf-8" },
+        "/models_1.png": { file: "../assets/images/models/models_1.png", contentType: "image/png; charset=utf-8" },
+        "/models_2.png": { file: "../assets/images/models/models_2.png", contentType: "image/png; charset=utf-8" },
+        "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
 
 
     };

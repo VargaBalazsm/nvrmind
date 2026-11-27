@@ -379,15 +379,75 @@ body.menu-open .menu { transform: translateX(0); }
     border: #222;
     font-size: 50px;
 }
-.about-container img {
-    height: 500px;
-    margin-left: 50px;
 
-}
-.about-container p{
-   
+
+
+
+
+
+
+
+
+
+
+
+
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: "Montserrat", Arial, sans-serif;
+  font-weight: 500;
+  min-height: 100vh;
 }
 
-.aboutfooter{
-    position: fixed;
+
+.nav { display: flex; gap: 20px; }
+.nav a:hover,
+.nav a.active { opacity: 0.6; }
+
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 70px 28px 120px;
 }
+
+.page__title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 100px;
+}
+
+
+.profile {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 110px;
+  align-items: start;
+}
+
+.profile__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #0d0d0d;   
+}
+.profile__image img {
+  width: 100%;
+  float: left;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile__text {
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 360px;
+}
+
