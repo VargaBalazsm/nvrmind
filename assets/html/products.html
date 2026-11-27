@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="/style.css">
     <script src="/app.js" defer></script>
-    <title>NVRMIND - Hoodies</title>
+    <title>NVRMIND - Products</title>
 </head>
 
 <body>
@@ -25,15 +25,36 @@
 
         <div class="nav-right">
             <button><i class="fa-regular fa-user"></i></button>
+            <div class="cart">
             <button><i class="fa-solid fa-bag-shopping"></i></button>
+                <span class="cart-count">0</span>
+            </div>
         </div>
     </header>
     <section class="hoodies">
         <div class="hoodies-content">
-            <h1>HOODIES</h1>
+            <h1>PRODUCTS</h1>
         </div>
     </section>
-    <h1 id="status-message" style="text-align: center;">Termékek betöltése...</h1>
+    <br>
+    <h1 id="status-message" style="text-align: center;">Loading products...</h1>
+    <section class="controls">
+      <label>
+        <input id="search-input" type="search" placeholder="Product name...">
+      </label>
+      <label>
+        <select id="category-select">
+          <option value="all">All Categories</option>
+        </select>
+      </label>
+      <label>
+        <select id="sort-select">
+          <option value="name-asc">Name</option>
+          <option value="price-asc" >Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </label>
+    </section>
     <div id="product-list" class="product-list"></div>
 
     <div class="container">
@@ -54,20 +75,13 @@
 
 
 
-
     <nav class="menu" id="menu">
         <button class="close" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
 
         <ul>
+            <li><a href="/products.html">Products</a></li>
             <li><a href="/about.html">About</a></li>
 
-            <li class="dropdown">
-                <div><a href="#">Sneakers</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
-                </div>
-                <ul class="submenu">
-                    <li><a href="#">Nike</a></li>
-                </ul>
-            </li>
 
             <li class="dropdown">
                 <div><a href="#">Streetwear</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
@@ -80,7 +94,6 @@
                 </ul>
             </li>
 
-            <li><a href="#">Blog</a></li>
             <li><a href="#" class="sale">WINTER SALE</a></li>
         </ul>
 

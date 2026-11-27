@@ -30,7 +30,7 @@ let products = [
         "id": 3,
         "name": "NVRMIND Black Sweater",
         "price": "4690",
-        "image": "",
+        "image": "black_sweater.png",
         "color": "Black",
         "size": "S",
         "product-type": "Sweater",
@@ -41,7 +41,7 @@ let products = [
         "id": 4,
         "name": "NVRMIND Graphic Tee",
         "price": "7990",
-        "image": "",
+        "image": "graphic_tee.png",
         "color": "Black",
         "size": "XL",
         "product-type": "T-Shirt",
@@ -52,7 +52,7 @@ let products = [
         "id": 5,
         "name": "NVRMIND Zip Hoodie",
         "price": "14990",
-        "image": "",
+        "image": "zip_hoodie.png",
         "color": "Grey",
         "size": "L",
         "product-type": "Zip Hoodie",
@@ -63,7 +63,7 @@ let products = [
         "id": 6,
         "name": "NVRMIND Streetwear Cap",
         "price": "5990",
-        "image": "",
+        "image": "streetwear_cap.png",
         "color": "Black",
         "size": "One Size",
         "product-type": "Cap",
@@ -74,7 +74,7 @@ let products = [
         "id": 7,
         "name": "NVRMIND Essential Hoodie",
         "price": "11990",
-        "image": "",
+        "image": "essential_hoodie.png",
         "color": "White",
         "size": "M",
         "product-type": "Hoodie",
@@ -85,7 +85,7 @@ let products = [
         "id": 8,
         "name": "NVRMIND Baggy Sweatpants",
         "price": "9990",
-        "image": "",
+        "image": "baggy.png",
         "color": "Black",
         "size": "L",
         "product-type": "Pants",
@@ -96,7 +96,7 @@ let products = [
         "id": 9,
         "name": "NVRMIND Logo Beanie",
         "price": "4990",
-        "image": "",
+        "image": "beanie.png",
         "color": "Black",
         "size": "One Size",
         "product-type": "Beanie",
@@ -107,7 +107,7 @@ let products = [
         "id": 10,
         "name": "NVRMIND Long Sleeve",
         "price": "8490",
-        "image": "",
+        "image": "longsleeve.png",
         "color": "White",
         "size": "XL",
         "product-type": "Long Sleeve",
@@ -115,6 +115,19 @@ let products = [
         "quantity": 16
     }
 ]
+
+function sendNotFound(response) {
+    fs.readFile(path.join(__dirname, "../assets/html/404.html"), (error, content) => {
+        if (error) {
+            console.error("Could not load the 404 page:", error);
+            response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+            response.end("Could not load the error page.");
+            return;
+        }
+        response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
+        response.end(content);
+    });
+}
 
 const server = http.createServer((request, response) => {
     response.setHeader("Access-Control-Allow-Origin", "*");
@@ -138,15 +151,35 @@ const server = http.createServer((request, response) => {
         "/models_2.png": { file: "../assets/images/models/models_2.png", contentType: "image/png; charset=utf-8" },
         "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
         "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
+        "/products.html": { file: "../assets/html/products.html", contentType: "text/html; charset=utf-8" },
+        "/about.html": { file: "../assets/html/about.html", contentType: "text/html; charset=utf-8" },
+        "/cart.html": { file: "../assets/html/cart.html", contentType: "text/html; charset=utf-8" },
+
+
+
 
         "/essentials_tshirt.png": { file: "../assets/images/products/essentials_tshirt.png", contentType: "image/png; charset=utf-8" },
         "/oversized_hoodie.png": { file: "../assets/images/products/oversized_hoodie.png", contentType: "image/png; charset=utf-8" },
+        "/baggy.png": { file: "../assets/images/products/baggy.png", contentType: "image/png; charset=utf-8" },
+        "/black_sweater.png": { file: "../assets/images/products/black_sweater.png", contentType: "image/png; charset=utf-8" },
+        "/graphic_tee.png": { file: "../assets/images/products/graphic_tee.png", contentType: "image/png; charset=utf-8" },
+        "/longsleeve.png": { file: "../assets/images/products/longsleeve.png", contentType: "image/png; charset=utf-8" },
+        "/streetwear_cap.png": { file: "../assets/images/products/streetwear_cap.png", contentType: "image/png; charset=utf-8" },
+        "/zip_hoodie.png": { file: "../assets/images/products/zip_hoodie.png", contentType: "image/png; charset=utf-8" },
+        "/beanie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
+        "/essential_hoodie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
+
 
     };
     const staticFile = staticFiles[request.url];
     if (request.method === "GET" && staticFile) {
         fs.readFile(path.join(__dirname, staticFile.file), (error, content) => {
             if (error) {
+                if (error.code === "ENOENT") {
+                    sendNotFound(response);
+                    return;
+                }
+                console.error("Could not load static file:", error);
                 response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
                 response.end("A felület fájljai most nem elérhetők.");
                 return;
@@ -184,17 +217,22 @@ const server = http.createServer((request, response) => {
         });
         return; 
     }
+    if (request.method === "GET" && request.url === "/orderbyPrice") {
+        const orderedPrice = adatok.sort((a, b) => a.price - b.price);
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8",
+        });
+        console.log(request.url)
+        response.end(JSON.stringify(orderedPrice))
+        return;
+    }
 
-
-    // Products GET method
     if (request.method === "GET" && request.url == "/products.json") {
     response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     response.end(JSON.stringify(products));
     return;
-  } 
-  response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-  response.end("Error 404 Page not found.");
-  // TODO: minden más útvonalra küldj 404-et és hibaüzenetet folyamatban
+    } 
+    sendNotFound(response);
 });
 server.listen(3000, "127.0.0.1", () => {
     console.log("A szerver fut: http://127.0.0.1:3000");
