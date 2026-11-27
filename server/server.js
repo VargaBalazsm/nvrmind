@@ -143,7 +143,7 @@ const server = http.createServer((request, response) => {
     const staticFiles = {
         "/style.css": { file: "../assets/css/style.css", contentType: "text/css; charset=utf-8" },
         "/app.js": { file: "../assets/javascript/app.js", contentType: "text/javascript; charset=utf-8" },
-        "/footer.html": { file: "../assets/fetch/footer.html", contentType: "text/plain; charset=utf-8" },
+        "/footer.html": { file: "../assets/fetch/footer.html", contentType: "text/html; charset=utf-8" },
         "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
         "/products.html": { file: "../assets/html/products.html", contentType: "text/html; charset=utf-8" },
         "/about.html": { file: "../assets/html/about.html", contentType: "text/html; charset=utf-8" },
