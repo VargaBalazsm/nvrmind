@@ -16,7 +16,6 @@ async function fetchExchangeRate() {
 fetchExchangeRate();
 
 
-
 const body = document.body;
 const statusElement = document.querySelector("#status-message");
 const productListElement = document.querySelector("#product-list");
@@ -31,19 +30,6 @@ document.getElementById('overlay')?.addEventListener('click', () => body.classLi
 document.querySelectorAll('.arrow').forEach(arrow => {
 arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
 });
-
-fetch('footer.html')
-    .then(res => {
-      if (!res.ok) throw new Error('footer.html nem található');
-      return res.text();
-    })
-    .then(html => {
-      document.getElementById('footer').innerHTML = html;
-      initFooter();
-    })
-    .catch(err => console.warn(err));
-
-
 
 
 async function loadProducts() {
@@ -132,5 +118,19 @@ async function checkQuantity(productId) {
   const quantityInCart = cart.filter(p => p.id === productId).length;
   return quantityInCart < product.quantity;
 }
+
+
+fetch('footer.html')
+    .then(res => {
+      if (!res.ok) throw new Error('footer.html nem található');
+      return res.text();
+    })
+    .then(html => {
+      document.getElementById('footer').innerHTML = html;
+      initFooter();
+    })
+    .catch(err => console.warn(err));
+
+
 
 loadProducts();

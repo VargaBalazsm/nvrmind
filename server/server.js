@@ -152,6 +152,8 @@ const server = http.createServer((request, response) => {
         "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
         "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
         "/products.html": { file: "../assets/html/products.html", contentType: "text/html; charset=utf-8" },
+        "/about.html": { file: "../assets/html/about.html", contentType: "text/html; charset=utf-8" },
+        "/cart.html": { file: "../assets/html/cart.html", contentType: "text/html; charset=utf-8" },
 
 
 
@@ -214,6 +216,15 @@ const server = http.createServer((request, response) => {
             response.end(content);
         });
         return; 
+    }
+    if (request.method === "GET" && request.url === "/orderbyPrice") {
+        const orderedPrice = adatok.sort((a, b) => a.price - b.price);
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8",
+        });
+        console.log(request.url)
+        response.end(JSON.stringify(orderedPrice))
+        return;
     }
 
     if (request.method === "GET" && request.url == "/products.json") {

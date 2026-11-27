@@ -36,7 +36,25 @@
             <h1>PRODUCTS</h1>
         </div>
     </section>
+    <br>
     <h1 id="status-message" style="text-align: center;">Loading products...</h1>
+    <section class="controls">
+      <label>
+        <input id="search-input" type="search" placeholder="Product name...">
+      </label>
+      <label>
+        <select id="category-select">
+          <option value="all">All Categories</option>
+        </select>
+      </label>
+      <label>
+        <select id="sort-select">
+          <option value="name-asc">Name</option>
+          <option value="price-asc" >Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </label>
+    </section>
     <div id="product-list" class="product-list"></div>
 
     <div class="container">
