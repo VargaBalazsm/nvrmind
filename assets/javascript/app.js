@@ -21,6 +21,8 @@ const statusElement = document.querySelector("#status-message");
 const productListElement = document.querySelector("#product-list");
 const cartElement = document.querySelector(".cart");
 const cartCountElement = document.querySelector(".cart-count");
+const sortSelectElement = document.querySelector("#sort-select");
+const categorySelectElement = document.querySelector("#category-select");
 
 
 document.getElementById('openBtn')?.addEventListener('click', () => body.classList.add('menu-open'));
@@ -61,7 +63,7 @@ function renderCards(categorie = 'all', searchFilter = "none") {
     filteredList = products;
   }
   else {
-    filteredList = searchCards(categorie);
+    return;
   }
 
   if (searchFilter == "none") {
@@ -118,6 +120,39 @@ async function checkQuantity(productId) {
   const quantityInCart = cart.filter(p => p.id === productId).length;
   return quantityInCart < product.quantity;
 }
+
+sortSelectElement.addEventListener('change', () => {
+  renderCards(getSelectedSort())
+  const selectedElemenet = sortSelectElement.value;
+  renderCards(selectedElemenet)
+});
+
+
+function getSelectedSort(){
+  var value = sortSelectElement.value
+  var text = sortSelectElement.options[sortSelectElement.selectedIndex].text;
+
+}
+function getCategories(){
+
+
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 fetch('footer.html')
