@@ -30,7 +30,7 @@ document.getElementById('closeBtn')?.addEventListener('click', () => body.classL
 document.getElementById('overlay')?.addEventListener('click', () => body.classList.remove('menu-open'));
 
 document.querySelectorAll('.arrow').forEach(arrow => {
-arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
+  arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
 });
 
 
@@ -56,7 +56,6 @@ async function loadProducts() {
 }
 function renderCards(categorie = 'all', searchFilter = "none") {
   productListElement.innerHTML = '';
-
   let filteredList = products;
 
   if (categorie == 'all') {
@@ -75,10 +74,10 @@ function renderCards(categorie = 'all', searchFilter = "none") {
 
 
   filteredList.forEach(i => {
-  const div = document.createElement("div");
-  div.className = "product-card";
+    const div = document.createElement("div");
+    div.className = "product-card";
 
-  div.innerHTML = `
+    div.innerHTML = `
     <div class="product-img">
       ${i.oldPrice ? '<span class="badge-sale">SALE</span>' : ''}
       <img src="${i.image}" alt="${i.name}" loading="lazy">
@@ -92,8 +91,8 @@ function renderCards(categorie = 'all', searchFilter = "none") {
       ${i.oldPrice ? `<span class="price-old">${i.oldPrice} Ft</span>` : ''}
     </div>
   `;
-  productListElement.append(div);
-});
+    productListElement.append(div);
+  });
 
 }
 
@@ -120,23 +119,41 @@ async function checkQuantity(productId) {
   const quantityInCart = cart.filter(p => p.id === productId).length;
   return quantityInCart < product.quantity;
 }
+async function sortElements(){
+  const selectedElemenet = sortSelectElement.value;
+  if (selectedElemenet == "price-asc") {
+    const res = await fetch("/orderbyAscending");
+    products = await res.json()
+    renderCards()
+    return;
+  }
+  if(selectedElemenet == "price-desc"){
+    const res = await fetch("/orderbyDescending");
+    products = await res.json()
+    renderCards()
+    return;
+  }
+  if(selectedElemenet == "name-asc"){
+    const res = await fetch("/nameasc");
+    products = await res.json()
+    renderCards()
+    return;
+  }
+}
 
 sortSelectElement.addEventListener('change', () => {
-  renderCards(getSelectedSort())
-  const selectedElemenet = sortSelectElement.value;
-  renderCards(selectedElemenet)
+  sortElements();
 });
 
-
-function getSelectedSort(){
+function getSelectedSort() {
   var value = sortSelectElement.value
   var text = sortSelectElement.options[sortSelectElement.selectedIndex].text;
 
 }
-function getCategories(){
+function getCategories() {
 
 
-  
+
 }
 
 
@@ -156,15 +173,15 @@ function getCategories(){
 
 
 fetch('footer.html')
-    .then(res => {
-      if (!res.ok) throw new Error('footer.html nem található');
-      return res.text();
-    })
-    .then(html => {
-      document.getElementById('footer').innerHTML = html;
-      initFooter();
-    })
-    .catch(err => console.warn(err));
+  .then(res => {
+    if (!res.ok) throw new Error('footer.html nem található');
+    return res.text();
+  })
+  .then(html => {
+    document.getElementById('footer').innerHTML = html;
+    initFooter();
+  })
+  .catch(err => console.warn(err));
 
 
 

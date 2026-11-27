@@ -225,6 +225,7 @@ const server = http.createServer((request, response) => {
             "Content-Type": "application/json; charset=utf-8",
         });
         console.log(request.url)
+        
         response.end(JSON.stringify(orderbyAscending))
         return;
     }
@@ -235,6 +236,25 @@ const server = http.createServer((request, response) => {
         });
         console.log(request.url)
         response.end(JSON.stringify(orderbyDescending))
+        return;
+    }
+    if (request.method === "GET" && request.url === "/nameasc") {
+    const orderByName = products.sort((a, b) => {
+            if (a.name < b.name) {
+                return -1;
+            }
+            if (a.name > b.name) {
+                return 1;
+            }
+            if (a.name === b.name) {
+                return 0;
+            }
+        });
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8",
+        });
+        console.log(request.url)
+        response.end(JSON.stringify(orderByName))
         return;
     }
     if (request.method === "GET" && request.url == "/products.json") {
