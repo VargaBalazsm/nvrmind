@@ -158,6 +158,7 @@ const server = http.createServer((request, response) => {
 
 
 
+
         "/essentials_tshirt.png": { file: "../assets/images/products/essentials_tshirt.png", contentType: "image/png; charset=utf-8" },
         "/oversized_hoodie.png": { file: "../assets/images/products/oversized_hoodie.png", contentType: "image/png; charset=utf-8" },
         "/baggy.png": { file: "../assets/images/products/baggy.png", contentType: "image/png; charset=utf-8" },
@@ -168,6 +169,8 @@ const server = http.createServer((request, response) => {
         "/zip_hoodie.png": { file: "../assets/images/products/zip_hoodie.png", contentType: "image/png; charset=utf-8" },
         "/beanie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
         "/essential_hoodie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
+        "/about_us_pics.png": { file: "../assets/images/about_us_pics.png", contentType: "image/png; charset=utf-8" }
+
 
 
     };

@@ -372,3 +372,22 @@ body.menu-open .menu { transform: translateX(0); }
   background: #000;
   color: #fff;
 }
+.about-container h1 {
+    text-align: center;
+    padding-top: 25px;
+    font-family: sans-serif;
+    border: #222;
+    font-size: 50px;
+}
+.about-container img {
+    height: 500px;
+    margin-left: 50px;
+
+}
+.about-container p{
+   
+}
+
+.aboutfooter{
+    position: fixed;
+}
