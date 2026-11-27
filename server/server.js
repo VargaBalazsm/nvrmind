@@ -144,16 +144,9 @@ const server = http.createServer((request, response) => {
         "/style.css": { file: "../assets/css/style.css", contentType: "text/css; charset=utf-8" },
         "/app.js": { file: "../assets/javascript/app.js", contentType: "text/javascript; charset=utf-8" },
         "/footer.html": { file: "../assets/fetch/footer.html", contentType: "text/plain; charset=utf-8" },
-        "/logo.png": { file: "../assets/logo/logo.png", contentType: "image/png; charset=utf-8" },
-        "/logowhite.png": { file: "../assets/logo/logowhite.png", contentType: "image/png; charset=utf-8" },
-        "/banner.png": { file: "../assets/banner/banner.png", contentType: "image/png; charset=utf-8" },
-        "/models_1.png": { file: "../assets/images/models/models_1.png", contentType: "image/png; charset=utf-8" },
-        "/models_2.png": { file: "../assets/images/models/models_2.png", contentType: "image/png; charset=utf-8" },
-        "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
         "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
         "/products.html": { file: "../assets/html/products.html", contentType: "text/html; charset=utf-8" },
         "/about.html": { file: "../assets/html/about.html", contentType: "text/html; charset=utf-8" },
-        "/cart.html": { file: "../assets/html/cart.html", contentType: "text/html; charset=utf-8" },
 
 
 
@@ -168,6 +161,12 @@ const server = http.createServer((request, response) => {
         "/zip_hoodie.png": { file: "../assets/images/products/zip_hoodie.png", contentType: "image/png; charset=utf-8" },
         "/beanie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
         "/essential_hoodie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
+        "/logo.png": { file: "../assets/logo/logo.png", contentType: "image/png; charset=utf-8" },
+        "/logowhite.png": { file: "../assets/logo/logowhite.png", contentType: "image/png; charset=utf-8" },
+        "/banner.png": { file: "../assets/banner/banner.png", contentType: "image/png; charset=utf-8" },
+        "/models_1.png": { file: "../assets/images/models/models_1.png", contentType: "image/png; charset=utf-8" },
+        "/models_2.png": { file: "../assets/images/models/models_2.png", contentType: "image/png; charset=utf-8" },
+        "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
 
 
     };
@@ -217,16 +216,24 @@ const server = http.createServer((request, response) => {
         });
         return; 
     }
-    if (request.method === "GET" && request.url === "/orderbyPrice") {
-        const orderedPrice = adatok.sort((a, b) => a.price - b.price);
+    if (request.method === "GET" && request.url === "/orderbyAscending") {
+        const orderbyAscending = products.sort((a, b) => a.price - b.price);
         response.writeHead(200, {
             "Content-Type": "application/json; charset=utf-8",
         });
         console.log(request.url)
-        response.end(JSON.stringify(orderedPrice))
+        response.end(JSON.stringify(orderbyAscending))
         return;
     }
-
+    if (request.method === "GET" && request.url === "/orderbyDescending") {
+        const orderbyDescending = products.sort((a, b) => b.price - a.price);
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8",
+        });
+        console.log(request.url)
+        response.end(JSON.stringify(orderbyDescending))
+        return;
+    }
     if (request.method === "GET" && request.url == "/products.json") {
     response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     response.end(JSON.stringify(products));
