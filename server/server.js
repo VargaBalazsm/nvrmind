@@ -164,6 +164,7 @@ const server = http.createServer((request, response) => {
         "/essential_hoodie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
         "/about_us_pics.png": { file: "../assets/images/about_us_pics.png", contentType: "image/png; charset=utf-8" },
 
+
         "/logo.png": { file: "../assets/logo/logo.png", contentType: "image/png; charset=utf-8" },
         "/logowhite.png": { file: "../assets/logo/logowhite.png", contentType: "image/png; charset=utf-8" },
         "/banner.png": { file: "../assets/banner/banner.png", contentType: "image/png; charset=utf-8" },
