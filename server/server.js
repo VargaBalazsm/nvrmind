@@ -258,6 +258,38 @@ const server = http.createServer((request, response) => {
         response.end(JSON.stringify(orderByName))
         return;
     }
+    if (request.method === "GET" && url.pathname === "/searchcards") {
+        const category = url.searchParams.get("category");
+
+        const searchcards = products.filter(product =>
+            product["product-type"] === category
+        );
+
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8"
+        });
+
+        response.end(JSON.stringify(searchcards));
+        return;
+    }
+    if (request.method === "GET" && url.pathname === "/getcategories") {
+        const categories = [];
+
+        products.forEach(product => {
+        const category = product["product-type"];
+
+        if (!categories.includes(category)) {
+            categories.push(category);
+        }
+        });
+
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8"
+        });
+
+        response.end(JSON.stringify(categories));
+        return;
+    }
     if (request.method === "GET" && request.url == "/products.json") {
         response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         response.end(JSON.stringify(products));
