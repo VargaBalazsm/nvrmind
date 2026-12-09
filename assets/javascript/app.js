@@ -60,7 +60,7 @@ function renderCards(category = "all", searchFilter = "") {
 
     if (category !== "all") {
         filteredList = filteredList.filter(product =>
-            product["product-type"] === category
+            product["category"] === category
         );
     }
 
@@ -84,7 +84,6 @@ function renderCards(category = "all", searchFilter = "") {
 
         div.innerHTML = `
             <div class="product-img">
-                ${i.oldPrice ? '<span class="badge-sale">SALE</span>' : ''}
 
                 <img src="${i.image}" alt="${i.name}" loading="lazy">
 
