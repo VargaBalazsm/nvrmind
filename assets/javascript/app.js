@@ -20,6 +20,19 @@ document.querySelectorAll('.arrow').forEach(arrow => {
   arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
 });
 
+
+fetch('footer.html')
+  .then(res => {
+    if (!res.ok) throw new Error('footer.html nem található');
+    return res.text();
+  })
+  .then(html => {
+    document.getElementById('footer').innerHTML = html;
+    initFooter();
+  })
+  .catch(err => console.warn(err));
+
+
 let huftousd = 0.0027; // 1 HUF = 0.0027 USD
 async function fetchExchangeRate() {
   try {
@@ -43,7 +56,7 @@ async function loadProducts() {
     else {
       statusElement.innerHTML = ("All products are loaded in");
     }
-    renderCards();
+    renderCards(productListElement.dataset.category || "all");
     await fillCategories();
 
   } catch (error) {
@@ -52,18 +65,21 @@ async function loadProducts() {
     console.error(error);
   }
 }
+
 function renderCards(category = "all", searchFilter = "") {
 
     productListElement.innerHTML = "";
 
     let filteredList = [...products];
 
+    // Kategória szerinti szűrés
     if (category !== "all") {
         filteredList = filteredList.filter(product =>
-            product["category"] === category
+            product.category?.toLowerCase() === category.toLowerCase()
         );
     }
 
+    // Keresés név alapján
     if (searchFilter !== "") {
         filteredList = filteredList.filter(product =>
             product.name.toLowerCase().includes(searchFilter.toLowerCase())
@@ -84,13 +100,11 @@ function renderCards(category = "all", searchFilter = "") {
 
         div.innerHTML = `
             <div class="product-img">
-
                 <img src="${i.image}" alt="${i.name}" loading="lazy">
 
                 <button class="add-btn"
                     onclick="AddToCart(${i.id})"
                     aria-label="Add to cart">
-
                     <i class="fa-solid fa-bag-shopping"></i>
                 </button>
             </div>
@@ -111,6 +125,7 @@ function renderCards(category = "all", searchFilter = "") {
         productListElement.append(div);
     });
 }
+
 
 
 function updateCartCount() {
@@ -140,19 +155,19 @@ async function sortElements(){
   if (selectedElemenet == "price-asc") {
     const res = await fetch("/orderbyAscending");
     products = await res.json()
-    renderCards()
+    renderCards(productListElement.dataset.category || "all");
     return;
   }
   if(selectedElemenet == "price-desc"){
     const res = await fetch("/orderbyDescending");
     products = await res.json()
-    renderCards()
+    renderCards(productListElement.dataset.category || "all");
     return;
   }
   if(selectedElemenet == "name-asc"){
     const res = await fetch("/nameasc");
     products = await res.json()
-    renderCards()
+    renderCards(productListElement.dataset.category || "all");
     return;
   }
 }
@@ -188,15 +203,16 @@ async function getCategories() {
     const response = await fetch("/getcategories");
     return await response.json();
 }
-
 async function fillCategories() {
     const categories = await getCategories();
 
     categorySelectElement.innerHTML = `
-        <option value="all">All categories</option>
+        <option value="all">All Categories</option>
     `;
 
-    categories.forEach(category => {
+    const uniqueCategories = [...new Set(categories)];
+
+    uniqueCategories.forEach(category => {
         const option = document.createElement("option");
 
         option.value = category;
@@ -204,15 +220,15 @@ async function fillCategories() {
 
         categorySelectElement.appendChild(option);
     });
+
+    categorySelectElement.value =
+        productListElement.dataset.category || "all";
 }
 function getSelectedCategory() {
     var value = categorySelectElement.value;
     var text = categorySelectElement.options[categorySelectElement.selectedIndex].text;
     return value;
 }
-
-
-
 
 
 
