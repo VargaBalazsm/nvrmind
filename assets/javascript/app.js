@@ -2,6 +2,23 @@ let products = [];
 let cart = [];
 
 
+const body = document.body;
+const statusElement = document.querySelector("#status-message");
+const productListElement = document.querySelector("#product-list");
+const cartElement = document.querySelector(".cart");
+const cartCountElement = document.querySelector(".cart-count");
+const sortSelectElement = document.querySelector("#sort-select");
+const categorySelectElement = document.querySelector("#category-select");
+const searchBar = document.querySelector("#search-input");
+
+
+document.getElementById('openBtn')?.addEventListener('click', () => body.classList.add('menu-open'));
+document.getElementById('closeBtn')?.addEventListener('click', () => body.classList.remove('menu-open'));
+document.getElementById('overlay')?.addEventListener('click', () => body.classList.remove('menu-open'));
+
+document.querySelectorAll('.arrow').forEach(arrow => {
+  arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
+});
 
 let huftousd = 0.0027; // 1 HUF = 0.0027 USD
 async function fetchExchangeRate() {
@@ -15,37 +32,6 @@ async function fetchExchangeRate() {
 };
 fetchExchangeRate();
 
-
-fetch('footer.html')
-  .then(res => {
-    if (!res.ok) throw new Error('footer.html nem található');
-    return res.text();
-  })
-  .then(html => {
-    document.getElementById('footer').innerHTML = html;
-    initFooter();
-  })
-  .catch(err => console.warn(err));
-
-
-const body = document.body;
-const statusElement = document.querySelector("#status-message");
-const productListElement = document.querySelector("#product-list");
-const cartElement = document.querySelector(".cart");
-const cartCountElement = document.querySelector(".cart-count");
-const sortSelectElement = document.querySelector("#sort-select");
-const categorySelectElement = document.querySelector("#category-select");
-
-
-document.getElementById('openBtn')?.addEventListener('click', () => body.classList.add('menu-open'));
-document.getElementById('closeBtn')?.addEventListener('click', () => body.classList.remove('menu-open'));
-document.getElementById('overlay')?.addEventListener('click', () => body.classList.remove('menu-open'));
-
-document.querySelectorAll('.arrow').forEach(arrow => {
-  arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
-});
-
-
 async function loadProducts() {
   try {
     const response = await fetch("/products.json");
@@ -58,7 +44,7 @@ async function loadProducts() {
       statusElement.innerHTML = ("All products are loaded in");
     }
     renderCards();
-    // getSelectedCategory();
+    await fillCategories();
 
   } catch (error) {
     statusElement.innerHTML = ("Hiba az adatok betöltése során...");
@@ -66,46 +52,64 @@ async function loadProducts() {
     console.error(error);
   }
 }
-function renderCards(categorie = 'all', searchFilter = "none") {
-  productListElement.innerHTML = '';
-  let filteredList = products;
+function renderCards(category = "all", searchFilter = "") {
 
-  if (categorie == 'all') {
-    filteredList = products;
-  }
-  else {
-    return;
-  }
+    productListElement.innerHTML = "";
 
-  if (searchFilter == "none") {
-    filteredList = filteredList;
-  }
-  else {
-    filteredList = filteredList.filter(item => item.name.toLowerCase().includes(searchFilter));
-  }
+    let filteredList = [...products];
 
+    if (category !== "all") {
+        filteredList = filteredList.filter(product =>
+            product["category"] === category
+        );
+    }
 
-  filteredList.forEach(i => {
-    const div = document.createElement("div");
-    div.className = "product-card";
+    if (searchFilter !== "") {
+        filteredList = filteredList.filter(product =>
+            product.name.toLowerCase().includes(searchFilter.toLowerCase())
+        );
+    }
 
-    div.innerHTML = `
-    <div class="product-img">
-      ${i.oldPrice ? '<span class="badge-sale">SALE</span>' : ''}
-      <img src="${i.image}" alt="${i.name}" loading="lazy">
-      <button class="add-btn" onclick="AddToCart(${i.id})" aria-label="Add to cart">
-        <i class="fa-solid fa-bag-shopping"></i>
-      </button>
-    </div>
-    <h3 class="product-name">${i.name}</h3>
-    <div class="product-price">
-      </span><span class="price-usd">${(i.price * huftousd).toFixed(2)} $</span> <span class="price-now">${i.price} Ft
-      ${i.oldPrice ? `<span class="price-old">${i.oldPrice} Ft</span>` : ''}
-    </div>
-  `;
-    productListElement.append(div);
-  });
+    if (filteredList.length === 0) {
+        statusElement.textContent = "No products found.";
+        return;
+    }
 
+    statusElement.textContent = `${filteredList.length} products found`;
+
+    filteredList.forEach(i => {
+
+        const div = document.createElement("div");
+        div.className = "product-card";
+
+        div.innerHTML = `
+            <div class="product-img">
+
+                <img src="${i.image}" alt="${i.name}" loading="lazy">
+
+                <button class="add-btn"
+                    onclick="AddToCart(${i.id})"
+                    aria-label="Add to cart">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </button>
+            </div>
+
+            <h3 class="product-name">${i.name}</h3>
+
+            <div class="product-price">
+                <span class="price-usd">
+                    ${(i.price * huftousd).toFixed(2)} $
+                </span>
+
+                <span class="price-now">${i.price} Ft</span>
+
+                ${i.oldPrice ? `<span class="price-old">${i.oldPrice} Ft</span>` : ''}
+            </div>
+        `;
+
+        productListElement.append(div);
+    });
 }
 
 
@@ -156,20 +160,56 @@ async function sortElements(){
 sortSelectElement.addEventListener('change', () => {
   sortElements();
 });
+categorySelectElement.addEventListener("change", () => {
+    renderCards(
+        categorySelectElement.value,
+        searchBar.value.trim()
+    );
+});
 
+searchBar.addEventListener("input", () => {
+    renderCards(
+        categorySelectElement.value,
+        searchBar.value.trim()
+    );
+});
 function getSelectedSort() {
   var value = sortSelectElement.value
   var text = sortSelectElement.options[sortSelectElement.selectedIndex].text;
 
 }
-function getCategories() {
-
-
-
+async function searchCards(kategoria) {
+    const response = await fetch("/searchcards")
+    products = await response.json();
+    return;
+}
+  
+async function getCategories() {
+    const response = await fetch("/getcategories");
+    return await response.json();
 }
 
+async function fillCategories() {
+    const categories = await getCategories();
 
+    categorySelectElement.innerHTML = `
+        <option value="all">All categories</option>
+    `;
 
+    categories.forEach(category => {
+        const option = document.createElement("option");
+
+        option.value = category;
+        option.textContent = category;
+
+        categorySelectElement.appendChild(option);
+    });
+}
+function getSelectedCategory() {
+    var value = categorySelectElement.value;
+    var text = categorySelectElement.options[categorySelectElement.selectedIndex].text;
+    return value;
+}
 
 
 

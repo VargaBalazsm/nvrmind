@@ -11,7 +11,7 @@ let products = [
         "image": "oversized_hoodie.png",
         "color": "Black",
         "size": "L",
-        "product-type": "Hoodie",
+        "category": "Hoodie",
         "description": "Premium oversized black hoodie with original NVRMIND graffiti logo on the back.",
         "quantity": 20
     },
@@ -22,7 +22,7 @@ let products = [
         "image": "essentials_tshirt.png",
         "color": "White",
         "size": "M",
-        "product-type": "T-Shirt",
+        "category": "T-Shirt",
         "description": "Minimal white oversized T-shirt featuring the NVRMIND logo on the chest.",
         "quantity": 35
     },
@@ -33,7 +33,7 @@ let products = [
         "image": "black_sweater.png",
         "color": "Black",
         "size": "S",
-        "product-type": "Sweater",
+        "category": "Sweater",
         "description": "Classic black sweater with a clean NVRMIND streetwear design.",
         "quantity": 20
     },
@@ -44,7 +44,7 @@ let products = [
         "image": "graphic_tee.png",
         "color": "Black",
         "size": "XL",
-        "product-type": "T-Shirt",
+        "category": "T-Shirt",
         "description": "Black oversized graphic tee with a bold NVRMIND back print.",
         "quantity": 25
     },
@@ -55,7 +55,7 @@ let products = [
         "image": "zip_hoodie.png",
         "color": "Grey",
         "size": "L",
-        "product-type": "Zip Hoodie",
+        "category": "Zip Hoodie",
         "description": "Grey zip-up hoodie with subtle NVRMIND branding and oversized fit.",
         "quantity": 15
     },
@@ -66,7 +66,7 @@ let products = [
         "image": "streetwear_cap.png",
         "color": "Black",
         "size": "One Size",
-        "product-type": "Cap",
+        "category": "Cap",
         "description": "Black adjustable baseball cap with embroidered NVRMIND logo.",
         "quantity": 30
     },
@@ -77,7 +77,7 @@ let products = [
         "image": "essential_hoodie.png",
         "color": "White",
         "size": "M",
-        "product-type": "Hoodie",
+        "category": "Hoodie",
         "description": "Clean white oversized hoodie with minimalist black NVRMIND chest branding.",
         "quantity": 18
     },
@@ -88,7 +88,7 @@ let products = [
         "image": "baggy.png",
         "color": "Black",
         "size": "L",
-        "product-type": "Pants",
+        "category": "Pants",
         "description": "Relaxed fit black sweatpants with NVRMIND logo detail.",
         "quantity": 22
     },
@@ -99,7 +99,7 @@ let products = [
         "image": "beanie.png",
         "color": "Black",
         "size": "One Size",
-        "product-type": "Beanie",
+        "category": "Beanie",
         "description": "Minimal black knitted beanie with NVRMIND embroidered branding.",
         "quantity": 28
     },
@@ -110,7 +110,7 @@ let products = [
         "image": "longsleeve.png",
         "color": "White",
         "size": "XL",
-        "product-type": "Long Sleeve",
+        "category": "Long Sleeve",
         "description": "White oversized long sleeve shirt with bold NVRMIND streetwear graphics.",
         "quantity": 16
     }
@@ -161,7 +161,7 @@ const server = http.createServer((request, response) => {
         "/streetwear_cap.png": { file: "../assets/images/products/streetwear_cap.png", contentType: "image/png; charset=utf-8" },
         "/zip_hoodie.png": { file: "../assets/images/products/zip_hoodie.png", contentType: "image/png; charset=utf-8" },
         "/beanie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
-        "/essential_hoodie.png": { file: "../assets/images/products/beanie.png", contentType: "image/png; charset=utf-8" },
+        "/essential_hoodie.png": { file: "../assets/images/products/essential_hoodie.png", contentType: "image/png; charset=utf-8" },
         "/about_us_pics.png": { file: "../assets/images/about_us_pics.png", contentType: "image/png; charset=utf-8" },
 
 
@@ -256,6 +256,38 @@ const server = http.createServer((request, response) => {
         });
         console.log(request.url)
         response.end(JSON.stringify(orderByName))
+        return;
+    }
+    if (request.method === "GET" && url.pathname === "/searchcards") {
+        const category = url.searchParams.get("category");
+
+        const searchcards = products.filter(product =>
+            product["category"] === category
+        );
+
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8"
+        });
+
+        response.end(JSON.stringify(searchcards));
+        return;
+    }
+    if (request.method === "GET" && url.pathname === "/getcategories") {
+        const categories = [];
+
+        products.forEach(product => {
+        const category = product["category"];
+
+        if (!categories.includes(category)) {
+            categories.push(category);
+        }
+        });
+
+        response.writeHead(200, {
+            "Content-Type": "application/json; charset=utf-8"
+        });
+
+        response.end(JSON.stringify(categories));
         return;
     }
     if (request.method === "GET" && request.url == "/products.json") {
