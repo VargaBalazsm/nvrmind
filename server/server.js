@@ -133,7 +133,7 @@ const server = http.createServer((request, response) => {
     response.setHeader("Access-Control-Allow-Origin", "*");
     response.setHeader("Access-Control-Allow-Headers", "Content-Type");
     response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    console.log(request.method, request.url)
+    console.log(request.method, requel)
     if (request.method === "OPTIONS") {
 
         response.writeHead(204);
