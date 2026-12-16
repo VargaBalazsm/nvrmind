@@ -1,6 +1,5 @@
 let products = [];
-let cart = [];
-
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const body = document.body;
 const statusElement = document.querySelector("#status-message");
@@ -10,7 +9,8 @@ const cartCountElement = document.querySelector(".cart-count");
 const sortSelectElement = document.querySelector("#sort-select");
 const categorySelectElement = document.querySelector("#category-select");
 const searchBar = document.querySelector("#search-input");
-
+const cartListElement = document.querySelector("#cart-list");
+const cartStatusElement = document.querySelector("#cartstatus-message");
 
 document.getElementById('openBtn')?.addEventListener('click', () => body.classList.add('menu-open'));
 document.getElementById('closeBtn')?.addEventListener('click', () => body.classList.remove('menu-open'));
@@ -20,7 +20,6 @@ document.querySelectorAll('.arrow').forEach(arrow => {
   arrow.addEventListener('click', () => arrow.closest('.dropdown').classList.toggle('open'));
 });
 
-
 fetch('footer.html')
   .then(res => {
     if (!res.ok) throw new Error('footer.html nem található');
@@ -28,17 +27,17 @@ fetch('footer.html')
   })
   .then(html => {
     document.getElementById('footer').innerHTML = html;
-    initFooter();
+    if (typeof initFooter === "function") initFooter();
   })
   .catch(err => console.warn(err));
 
-
-let huftousd = 0.0027; // 1 HUF = 0.0027 USD
+let huftousd = 0.0027;
 async function fetchExchangeRate() {
   try {
     const response = await fetch('https://api.exchangerate-api.com/v4/latest/HUF');
     const data = await response.json();
     huftousd = data.rates.USD;
+    showCart();
   } catch (error) {
     console.error('Error fetching exchange rate:', error);
   }
@@ -46,24 +45,15 @@ async function fetchExchangeRate() {
 fetchExchangeRate();
 
 async function loadProducts() {
-  try {
-    const response = await fetch("/products.json");
-    products = await response.json();
+  const response = await fetch("/products.json");
+  products = await response.json();
 
-    if (products.length == 0) {
-      statusElement.innerHTML = ("No products available.");
-    }
-    else {
-      statusElement.innerHTML = ("All products are loaded in");
-    }
+  if (productListElement) {
     renderCards(productListElement.dataset.category || "all");
     await fillCategories();
-
-  } catch (error) {
-    statusElement.innerHTML = ("Hiba az adatok betöltése során...");
-
-    console.error(error);
   }
+
+  showCart();
 }
 
 function renderCards(category = "all", searchFilter = "") {
@@ -72,14 +62,12 @@ function renderCards(category = "all", searchFilter = "") {
 
     let filteredList = [...products];
 
-    // Kategória szerinti szűrés
     if (category !== "all") {
         filteredList = filteredList.filter(product =>
             product.category?.toLowerCase() === category.toLowerCase()
         );
     }
 
-    // Keresés név alapján
     if (searchFilter !== "") {
         filteredList = filteredList.filter(product =>
             product.name.toLowerCase().includes(searchFilter.toLowerCase())
@@ -126,30 +114,93 @@ function renderCards(category = "all", searchFilter = "") {
     });
 }
 
-
-
 function updateCartCount() {
+  if (!cartCountElement) return;
   cartCountElement.textContent = cart.length;
   if (cart.length > 0) {
     cartElement.classList.add("has-items");
   } else {
     cartElement.classList.remove("has-items");
   }
-};
-async function AddToCart(productId) {
-  const product = products.find(p => p.id === productId);
-  const isAvailable = await checkQuantity(productId);
-  if (isAvailable) {
-    cart.push(product);
-    updateCartCount();
-  }
-};
-
-async function checkQuantity(productId) {
-  const product = products.find(p => p.id === productId);
-  const quantityInCart = cart.filter(p => p.id === productId).length;
-  return quantityInCart < product.quantity;
 }
+
+function saveCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  updateCartCount();
+  showCart();
+}
+
+function AddToCart(productId) {
+  const product = products.find(p => p.id == productId);
+  const inCart = cart.filter(p => p.id == productId).length;
+
+  if (product.quantity == undefined || inCart < product.quantity) {
+    cart.push(product);
+    saveCart();
+  }
+}
+
+function removeOne(productId) {
+  const index = cart.findIndex(p => p.id == productId);
+  cart.splice(index, 1);
+  saveCart();
+}
+
+function removeAll(productId) {
+  cart = cart.filter(p => p.id != productId);
+  saveCart();
+}
+
+function showCart() {
+  if (!cartListElement) return;
+
+  if (cart.length == 0) {
+    cartStatusElement.textContent = "Your cart is empty.";
+    cartListElement.innerHTML = '<a class="cart-continue" href="/products.html">Continue shopping</a>';
+    return;
+  }
+
+  cartStatusElement.textContent = "Items in your cart: " + cart.length;
+  cartListElement.innerHTML = "";
+
+  let total = 0;
+  const shown = [];
+
+  for (const product of cart) {
+    total += Number(product.price);
+
+    if (shown.includes(product.id)) continue;
+    shown.push(product.id);
+
+    const db = cart.filter(p => p.id == product.id).length;
+
+    cartListElement.innerHTML += `
+      <div class="cart-item">
+        <img src="${product.image}" alt="${product.name}">
+        <div class="cart-info">
+          <h3 class="product-name">${product.name}</h3>
+          <div class="product-price">${Number(product.price).toLocaleString("en-US")} Ft</div>
+        </div>
+        <div class="cart-qty">
+          <button onclick="removeOne(${product.id})">-</button>
+          <span>${db}</span>
+          <button onclick="AddToCart(${product.id})">+</button>
+        </div>
+        <button class="cart-remove" onclick="removeAll(${product.id})">X</button>
+      </div>`;
+  }
+
+  cartListElement.innerHTML += `
+    <div class="cart-total">
+      <span>Total</span>
+      <span>${total.toLocaleString("en-US")} Ft (${(total * huftousd).toFixed(2)} $)</span>
+    </div>`;
+}
+
+cartElement?.addEventListener("click", () => {
+  window.location.href = "/cart.html";
+});
+
 async function sortElements(){
   const selectedElemenet = sortSelectElement.value;
   if (selectedElemenet == "price-asc") {
@@ -172,20 +223,20 @@ async function sortElements(){
   }
 }
 
-sortSelectElement.addEventListener('change', () => {
+sortSelectElement?.addEventListener('change', () => {
   sortElements();
 });
-categorySelectElement.addEventListener("change", () => {
+categorySelectElement?.addEventListener("change", () => {
     renderCards(
         categorySelectElement.value,
-        searchBar.value.trim()
+        searchBar?.value.trim() || ""
     );
 });
 
-searchBar.addEventListener("input", () => {
+searchBar?.addEventListener("input", () => {
     renderCards(
         categorySelectElement.value,
-        searchBar.value.trim()
+        searchBar?.value.trim() || ""
     );
 });
 function getSelectedSort() {
@@ -230,15 +281,5 @@ function getSelectedCategory() {
     return value;
 }
 
-
-
-
-
-
-
-
-
-
-
-
+updateCartCount();
 loadProducts();

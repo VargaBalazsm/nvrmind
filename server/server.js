@@ -154,6 +154,7 @@ const server = http.createServer((request, response) => {
         "/pants.html": { file: "../assets/html/pants.html", contentType: "text/html; charset=utf-8" },
         "/beanie.html": { file: "../assets/html/beanie.html", contentType: "text/html; charset=utf-8" },
         "/longsleeve.html": { file: "../assets/html/longsleeve.html", contentType: "text/html; charset=utf-8" },
+        "/cart.html": { file: "../assets/html/cart.html", contentType: "text/html; charset=utf-8" },
 
 
 

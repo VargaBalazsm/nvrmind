@@ -356,36 +356,9 @@ body.menu-open .menu { transform: translateX(0); }
     border: #222;
     font-size: 50px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  background: #000;
-  color: #fff;
-  font-family: "Montserrat", Arial, sans-serif;
-  font-weight: 500;
-  min-height: 100vh;
-}
-
-
 .nav { display: flex; gap: 20px; }
 .nav a:hover,
 .nav a.active { opacity: 0.6; }
-
-
 .page {
   max-width: 1100px;
   margin: 0 auto;
@@ -434,3 +407,14 @@ body {
     background-image: url(about_bgc.png);
   
 }
+.cart { cursor: pointer; }
+.cart-list { max-width: 900px; margin: 24px auto 64px; padding: 0 16px; color: #fff; }
+.cart-item { display: grid; grid-template-columns: 96px 1fr auto auto; gap: 20px; align-items: center; padding: 16px 0; border-bottom: 1px solid #333; }
+.cart-item img { width: 96px; height: 96px; object-fit: cover; background: #fff; }
+.cart-info .product-name { margin: 0 0 6px; }
+.cart-qty { display: flex; align-items: center; gap: 12px; }
+.cart-qty button { width: 32px; height: 32px; background: transparent; color: #fff; border: 1px solid #555; cursor: pointer; font-size: 18px; }
+.cart-qty button:disabled { opacity: .35; cursor: default; }
+.cart-remove { background: none; border: 0; color: #999; cursor: pointer; font-size: 18px; }
+.cart-total { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; font-size: 22px; }
+.cart-continue { display: block; width: fit-content; margin: 24px auto; padding: 12px 24px; background: #ffd400; color: #000; text-decoration: none; }
