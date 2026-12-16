@@ -147,6 +147,13 @@ const server = http.createServer((request, response) => {
         "/hoodies.html": { file: "../assets/html/hoodies.html", contentType: "text/html; charset=utf-8" },
         "/products.html": { file: "../assets/html/products.html", contentType: "text/html; charset=utf-8" },
         "/about.html": { file: "../assets/html/about.html", contentType: "text/html; charset=utf-8" },
+        "/tshirts.html": { file: "../assets/html/tshirts.html", contentType: "text/html; charset=utf-8" },
+        "/sweater.html": { file: "../assets/html/sweater.html", contentType: "text/html; charset=utf-8" },
+        "/ziphoodie.html": { file: "../assets/html/ziphoodie.html", contentType: "text/html; charset=utf-8" },
+        "/caps.html": { file: "../assets/html/caps.html", contentType: "text/html; charset=utf-8" },
+        "/pants.html": { file: "../assets/html/pants.html", contentType: "text/html; charset=utf-8" },
+        "/beanie.html": { file: "../assets/html/beanie.html", contentType: "text/html; charset=utf-8" },
+        "/longsleeve.html": { file: "../assets/html/longsleeve.html", contentType: "text/html; charset=utf-8" },
 
 
 
@@ -171,6 +178,7 @@ const server = http.createServer((request, response) => {
         "/models_1.png": { file: "../assets/images/models/models_1.png", contentType: "image/png; charset=utf-8" },
         "/models_2.png": { file: "../assets/images/models/models_2.png", contentType: "image/png; charset=utf-8" },
         "/models_3.png": { file: "../assets/images/models/models_3.png", contentType: "image/png; charset=utf-8" },
+        "/banner2.png": { file: "../assets/images/models/banner2.png", contentType: "image/png; charset=utf-8" },
 
 
     };

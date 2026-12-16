@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+    <title>NVRMIND - Zip-Hoodie</title>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-left">
+            <button id="openBtn"><i class="fa-solid fa-bars"></i></button>
+            <button><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <a href="/" class="logo">
+            <img src="/logowhite.png" alt="NVRMIND Logo">
+        </a>
+
+        <div class="nav-right">
+            <button><i class="fa-regular fa-user"></i></button>
+            <div class="cart">
+            <button><i class="fa-solid fa-bag-shopping"></i></button>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+    <section class="hoodies">
+        <div class="hoodies-content" >
+            <h1>ZIP HOODIE</h1>
+        </div>
+    </section>
+    <br>
+    <div class="container">
+        
+    <h1 id="status-message" style="text-align: center;">Loading products...</h1>
+    <section class="controls">
+      <label>
+        <input id="search-input" type="search" placeholder="Product name...">
+      </label>
+      <label>
+        <select id="category-select">
+          <option value="all" id="category-option">All Categories</option>
+        </select>
+      </label>
+      <label>
+        <select id="sort-select">
+          <option value="name-asc" id="name">Name</option>
+          <option value="price-asc" id="price-asc" >Price: Low to High</option>
+          <option value="price-desc" id="price-desc">Price: High to Low</option>
+        </select>
+      </label>
+    </section>
+    <div id="product-list" class="product-list" data-category="Zip Hoodie"></div>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    <nav class="menu" id="menu">
+        <button class="close" id="closeBtn"><i class="fa-solid fa-xmark"></i></button>
+
+        <ul>
+            <li><a href="/products.html">Products</a></li>
+            <li><a href="/about.html">About</a></li>
+
+
+            <li class="dropdown">
+                <div><a href="#">Streetwear</a><button class="arrow"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <ul class="submenu">
+                    <li><a href="/hoodies.html">Hoodies</a></li>
+                    <li><a href="/tshirts.html">T-shirts</a></li>
+                    <li><a href="/sweater.html">Sweater</a></li>
+                    <li><a href="/ziphoodie.html">Zip-Hoodie</a></li>
+                    <li><a href="/pants.html">Pants</a></li>
+                    <li><a href="/beanie.html">Beanie</a></li>
+                    <li><a href="/longsleeve.html">Long Sleeve</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#" class="sale">WINTER SALE</a></li>
+        </ul>
+
+        <div class="socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+    </nav>
+    <div id="footer"></div>
+</body>
+
+</html>
+
